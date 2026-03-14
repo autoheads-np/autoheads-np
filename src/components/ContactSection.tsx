@@ -1,81 +1,135 @@
-import { Instagram, Mail, MapPin, Phone, User } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { useState } from "react";
 
 const ContactSection = () => {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const contacts = [
+    {
+      id: "instagram",
+      icon: Instagram,
+      label: "instagram",
+      value: "@autoheads.np",
+      href: "https://instagram.com/autoheads.np",
+      color: "from-pink-500 to-purple-500",
+    },
+    {
+      id: "whatsapp",
+      icon: Phone,
+      label: "whatsapp",
+      value: "+977 9849626387",
+      href: "https://wa.me/9779849626387",
+      color: "from-green-500 to-emerald-500",
+    },
+    {
+      id: "email",
+      icon: Mail,
+      label: "email",
+      value: "autoheads.np@gmail.com",
+      href: "mailto:autoheads.np@gmail.com",
+      color: "from-red-500 to-orange-500",
+    },
+    {
+      id: "location",
+      icon: MapPin,
+      label: "location",
+      value: "nepal 🇳🇵",
+      href: "#",
+      isStatic: true,
+      color: "from-blue-500 to-cyan-500",
+    },
+  ];
+
   return (
-    <section id="contact" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-32 bg-background relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-center text-foreground mb-4">
-            get in <span className="text-primary">touch</span>
+          <h2 className="font-heading text-4xl md:text-6xl font-bold text-center text-foreground mb-4">
+            get in <span className="gradient-text">touch</span>
           </h2>
-          <p className="text-center text-muted-foreground mb-12 text-sm max-w-md mx-auto">
-            reach out to us through any of these channels
+          <p className="text-center text-muted-foreground mb-16 text-sm md:text-base max-w-2xl mx-auto">
+            reach out to us through any of these channels. we'd love to hear from you!
           </p>
         </ScrollReveal>
 
-        <div className="max-w-3xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <ScrollReveal delay={100}>
-            <a
-              href="https://instagram.com/autoheads.np"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 p-6 rounded-lg bg-card border border-border hover:border-primary/50 hover:shadow-[0_0_30px_-5px_hsl(0_72%_51%_/_0.2)] transition-all duration-300 group"
-            >
-              <Instagram className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-heading text-sm tracking-widest text-foreground" style={{ textTransform: "lowercase" }}>instagram</span>
-              <span className="text-xs text-muted-foreground">@autoheads.np</span>
-            </a>
-          </ScrollReveal>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {contacts.map((contact, i) => {
+            const Icon = contact.icon;
+            const isHovered = hoveredId === contact.id;
 
-          <ScrollReveal delay={200}>
-            <a
-              href="https://wa.me/9779849626387"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 p-6 rounded-lg bg-card border border-border hover:border-primary/50 hover:shadow-[0_0_30px_-5px_hsl(0_72%_51%_/_0.2)] transition-all duration-300 group"
-            >
-              <Phone className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-heading text-sm tracking-widest text-foreground" style={{ textTransform: "lowercase" }}>whatsapp</span>
-              <span className="text-xs text-muted-foreground">+977 9849626387</span>
-            </a>
-          </ScrollReveal>
+            return (
+              <ScrollReveal key={contact.id} delay={i * 100}>
+                <a
+                  href={contact.isStatic ? "#" : contact.href}
+                  target={!contact.isStatic ? "_blank" : undefined}
+                  rel={!contact.isStatic ? "noopener noreferrer" : undefined}
+                  className={`capsule-card group flex flex-col items-center gap-4 p-6 md:p-8 transition-all duration-300 ${
+                    !contact.isStatic ? "cursor-pointer hover:scale-105" : "cursor-default"
+                  }`}
+                  onMouseEnter={() => !contact.isStatic && setHoveredId(contact.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                >
+                  {/* Icon with animated background */}
+                  <div className="relative">
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-r ${contact.color} rounded-full blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-300 scale-75`}
+                    />
+                    <div className={`relative z-10 p-3 rounded-full bg-gradient-to-r ${contact.color} bg-opacity-10 group-hover:bg-opacity-20 transition-all`}>
+                      <Icon className={`w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors duration-300`} />
+                    </div>
+                  </div>
 
-          <ScrollReveal delay={300}>
+                  {/* Label */}
+                  <span
+                    className="font-heading text-sm tracking-widest text-foreground group-hover:text-primary transition-colors"
+                    style={{ textTransform: "lowercase" }}
+                  >
+                    {contact.label}
+                  </span>
+
+                  {/* Value */}
+                  <div className="text-center flex-1 flex flex-col justify-center">
+                    <span className="text-xs md:text-sm text-muted-foreground group-hover:text-primary/80 transition-colors break-all">
+                      {contact.value}
+                    </span>
+                  </div>
+
+                  {/* Arrow indicator */}
+                  {!contact.isStatic && (
+                    <ArrowRight
+                      className={`w-4 h-4 text-muted-foreground group-hover:text-primary transition-all duration-300 transform ${
+                        isHovered ? "translate-x-1" : ""
+                      }`}
+                    />
+                  )}
+                </a>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+
+        {/* Message prompt */}
+        <ScrollReveal delay={400} className="mt-16">
+          <div className="text-center">
+            <p className="text-muted-foreground mb-8 text-sm md:text-base">
+              prefer direct communication?
+            </p>
             <a
               href="mailto:autoheads.np@gmail.com"
-              className="flex flex-col items-center gap-3 p-6 rounded-lg bg-card border border-border hover:border-primary/50 hover:shadow-[0_0_30px_-5px_hsl(0_72%_51%_/_0.2)] transition-all duration-300 group"
+              className="capsule-btn inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground px-8 py-3 font-heading text-sm tracking-widest hover:shadow-[0_0_40px_rgba(220,38,38,0.4)] transition-all"
             >
-              <Mail className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-heading text-sm tracking-widest text-foreground" style={{ textTransform: "lowercase" }}>email</span>
-              <span className="text-xs text-muted-foreground">autoheads.np@gmail.com</span>
+              <Mail className="w-4 h-4" />
+              send us a message
             </a>
-          </ScrollReveal>
-
-          <ScrollReveal delay={400}>
-            <div className="flex flex-col items-center gap-3 p-6 rounded-lg bg-card border border-border">
-              <MapPin className="w-8 h-8 text-muted-foreground" />
-              <span className="font-heading text-sm tracking-widest text-foreground" style={{ textTransform: "lowercase" }}>location</span>
-              <span className="text-xs text-muted-foreground">nepal 🇳🇵</span>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={500} className="sm:col-span-2 lg:col-span-2">
-            <div className="flex flex-col items-center gap-3 p-6 rounded-lg bg-card border border-primary/20 bg-gradient-to-br from-card to-primary/5">
-              <User className="w-8 h-8 text-primary" />
-              <span className="font-heading text-sm tracking-widest text-foreground" style={{ textTransform: "lowercase" }}>founder</span>
-              <span className="text-foreground font-medium">Abhi Gautam</span>
-              <a
-                href="https://instagram.com/abhi_gautam1224"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-primary hover:underline"
-              >
-                @abhi_gautam1224
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
